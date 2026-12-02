@@ -24,7 +24,6 @@ Notebook dijalankan di **Google Colab** (memakai `google.colab.drive`).
 - [Sel 7 — Percobaan 3: galat bit vs teori Binomial](#sel-7--percobaan-3-galat-bit-vs-teori-binomial)
 - [Sel 8 — Daftar file hasil](#sel-8--daftar-file-hasil)
 - [Ringkasan hasil](#ringkasan-hasil)
-- [Catatan temuan dan perbaikan yang disarankan](#catatan-temuan-dan-perbaikan-yang-disarankan)
 
 ---
 
@@ -354,13 +353,3 @@ Mensimulasikan kerusakan transmisi: tiap **bit** pada Share 1 dibalik dengan pel
 
 ---
 
-## Catatan temuan dan perbaikan yang disarankan
-
-Beberapa hal berikut saya temukan saat membaca kode. Sebaiknya diperbaiki sebelum dikumpulkan karena dapat membingungkan pembaca laporan.
-
-1. **Angka "120 citra" dan "1/6" tidak sesuai dataset (`Sel 4, baris 96 dan 104`).** Dataset berisi **160 citra dan 8 kategori**, sehingga level tebakan acak yang benar adalah **1/8 = 12,5 %**, bukan 1/6 = 16,67 %. Teks "120 citra" juga perlu diganti menjadi 160. Dengan acuan yang benar, hasil 12,62 % justru **sangat dekat dengan tebakan acak**, yang memperkuat kesimpulan bahwa share tidak membocorkan informasi. Header kolom `Sel 4, baris 66–68` ("Teori Acak") sudah benar.
-2. **Komentar kategori keliru (`Sel 4, baris 22`).** Komentar menyebut indeks 40 sebagai `Potato__Late_Blight`, padahal output menunjukkan `Potato__Early_Blight` (indeks 40–59 = kategori ketiga). Ganti komentar atau pilih indeks yang sesuai.
-3. **Perbedaan skema evaluasi pada baris pembanding (`Sel 4, baris 72`).** Presisi@5 citra asli dihitung dengan *leave-one-out* untuk seluruh database, sedangkan baris share (baris 78–79) memakai satu query tanpa pengecualian. Keduanya tidak sepenuhnya sebanding; beri catatan pada laporan.
-4. **Nama berkas "percobaan4" ditulis dari Sel 6 (`baris 28, 31`).** Sel yang sama menangani percobaan 2 dan 4 sehingga penamaan variabel `df_percobaan4_kat` bisa membingungkan; pertimbangkan satu penamaan konsisten.
-5. **Ketergantungan Colab (`Sel 1, baris 7 dan 10`).** Untuk dijalankan di lokal, ganti `BASE_DIR` dan hapus pemanggilan `drive.mount`. `display(...)` (baris 50) juga hanya tersedia di lingkungan Jupyter/Colab.
-6. **Konsistensi hasil.** Seed 2026 (Sel 4 dan 7) dan `1000 + i` (Sel 4, baris 99) membuat hasil dapat direproduksi; pertahankan agar angka di laporan tidak berubah antar-eksekusi.
